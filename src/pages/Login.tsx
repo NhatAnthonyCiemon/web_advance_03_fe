@@ -27,7 +27,6 @@ const Login: React.FC = () => {
         setClientError("");
         setServerError("");
         setSuccess(false);
-        setLoading(true);
 
         // ✅ Client validation
         if (!email || !password) {
@@ -40,7 +39,7 @@ const Login: React.FC = () => {
             setClientError("Invalid email address.");
             return;
         }
-
+        setLoading(true);
         // ✅ Fake backend check
         if (email === "test@email.com" && password === "123456") {
             setSuccess(true);
